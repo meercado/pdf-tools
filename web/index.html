@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Tools — Estudio de documentos</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="/"><span class="brand-icon">PDF</span><span>PDF<span class="accent">Tools</span></span></a><div class="header-right"><span class="privacy"><span class="dot"></span><span data-i="local">Procesamiento local</span></span><div class="langs" aria-label="Language"><button id="es" class="active">ES</button><button id="en">EN</button></div></div></div></header>
+<main>
+<section class="hero"><div class="eyebrow" data-i="studio">ESTUDIO DE DOCUMENTOS</div><h1 data-i="headline">Tus PDF, listos para imprimir.</h1><p data-i="intro">Organiza, separa y prepara documentos sin enviarlos a internet.</p></section>
+<div class="tools" role="tablist" aria-label="PDF tools">
+<button class="tool selected" role="tab" aria-selected="true" data-op="split"><span class="tool-icon">◫</span><span><strong data-i="split">Separar doble página</strong><small data-i="splitDesc">Convierte dobles en páginas independientes</small></span></button>
+<button class="tool" role="tab" aria-selected="false" data-op="merge"><span class="tool-icon">⊞</span><span><strong data-i="merge">Unir PDF</strong><small data-i="mergeDesc">Combina varios documentos</small></span></button>
+<button class="tool" role="tab" aria-selected="false" data-op="resize"><span class="tool-icon">⤢</span><span><strong data-i="resize">Adaptar a impresión</strong><small data-i="resizeDesc">Carta, A4 u oficio legal</small></span></button>
+<button class="tool" role="tab" aria-selected="false" data-op="extract"><span class="tool-icon">☷</span><span><strong data-i="extract">Extraer páginas</strong><small data-i="extractDesc">Selecciona rangos específicos</small></span></button>
+</div>
+<section class="workspace">
+<div class="panel file-panel"><div class="panel-head"><div><span class="step" data-i="filesLabel">ARCHIVOS</span><h2 data-i="select">Selecciona tus PDF</h2></div><button id="clear" class="subtle" data-i="clear">Limpiar</button></div>
+<input type="file" id="file" accept=".pdf,application/pdf" multiple hidden>
+<button id="drop" class="drop"><span class="upload-icon">⇧</span><strong data-i="drop">Arrastra aquí tus documentos</strong><span data-i="or">o haz clic para buscarlos</span><small data-i="limit">PDF · Hasta 100 MB en total</small></button>
+<div id="files" class="file-list" aria-live="polite"></div>
+<div class="note"><span>◈</span><span data-i="privateNote">Tus archivos se procesan en tu equipo. No se almacenan ni se suben a internet.</span></div>
+</div>
+<div class="panel options-panel"><span class="step" data-i="settings">CONFIGURACIÓN</span><h2 id="opTitle">Separar doble página</h2><p class="hint" id="opHint"></p>
+<div id="splitOpts"><label data-i="layout" for="layout">Distribución original</label><select id="layout"><option value="horizontal" data-i="horizontal">Izquierda / derecha</option><option value="vertical" data-i="vertical">Arriba / abajo</option></select><label data-i="order" for="order">Orden de lectura</label><select id="order"><option value="normal" data-i="normal">Normal</option><option value="reverse" data-i="reverse">Invertido</option></select><label data-i="gutter" for="gutter">Recortar línea central (mm en total)</label><input id="gutter" type="number" min="0" max="100" step="0.5" value="0"><p class="field-hint" data-i="gutterHint">Solo si hay línea divisoria: recorta por igual ambos lados.</p></div>
+<div id="paperOpts"><div class="fields"><div><label data-i="paper" for="paper">Papel de salida</label><select id="paper"><option value="letter" data-i="letter">Carta (8.5 × 11″)</option><option value="a4">A4 (210 × 297 mm)</option><option value="legal" data-i="legal">Legal (8.5 × 14″)</option><option value="original" data-i="original">Tamaño original</option></select></div><div><label data-i="orientation" for="orientation">Orientación</label><select id="orientation"><option value="portrait" data-i="portrait">Vertical</option><option value="landscape" data-i="landscape">Horizontal</option><option value="auto" data-i="auto">Automática</option></select></div></div><label data-i="margin" for="margin">Margen blanco (mm)</label><input id="margin" type="number" min="0" max="100" step="0.5" value="5"><p class="field-hint" data-i="fit">Ajuste proporcional sin estirar ni rasterizar el contenido visible.</p></div>
+<div id="extractOpts" hidden><label data-i="range" for="range">Rango de páginas</label><input id="range" placeholder="1-3, 5, 8-10"><p class="field-hint" data-i="rangeHint">Deja vacío para extraer todas las páginas. La primera es 1.</p></div>
+<div id="mergeOpts" hidden><p class="field-hint" data-i="mergeHint">Añade dos o más PDF. Usa las flechas en la lista para cambiar el orden.</p></div>
+<button id="process" class="primary" disabled><span data-i="process">Procesar PDF</span><span>→</span></button><p id="status" class="status" aria-live="polite"></p>
+</div></section>
+<section class="panel result" id="result" hidden><div class="panel-head"><div><span class="step" data-i="result">RESULTADO</span><h2 data-i="ready">Tu documento está listo</h2><p id="resultInfo" class="hint"></p></div><div class="result-buttons"><button id="previewToggle" class="subtle" data-i="preview">Vista previa</button><a id="download" class="primary" download="pdf-tools-result.pdf" data-i="download">Descargar PDF ↓</a></div></div><iframe id="preview" title="PDF preview" hidden></iframe></section>
+</main><footer><span>PDF Tools · v1.0.0</span><span data-i="footer">Código abierto · Licencia MIT</span></footer>
+<script src="/app.js"></script></body></html>
